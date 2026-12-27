@@ -3,11 +3,17 @@ import GlobalStyle from '~/src/styles/globalStyle'
 import Link from 'next/link'
 import TitleSvg from '@/kaziu.svg'
 import { useEffect, useReducer } from 'react'
+import { NextPage } from 'next'
 import { AppProps } from 'next/app'
 import Loading from '~/src/components/loading'
 import { LOADING_TIME } from '~/src/utils/const'
 
-const Application = ({ pageProps, Component }: AppProps) => {
+type Props = AppProps & {
+  // isEmbed: page only for iframe (without loading and title)
+  Component: NextPage & { isEmbed?: boolean }
+}
+
+const Application = ({ pageProps, Component }: Props) => {
   const [isLoading, setIsLoading] = useReducer((prev) => !prev, true)
 
   useEffect(() => {
@@ -15,6 +21,15 @@ const Application = ({ pageProps, Component }: AppProps) => {
       setIsLoading()
     }, LOADING_TIME)
   }, [])
+
+  if (Component.isEmbed) {
+    return (
+      <>
+        <GlobalStyle />
+        <Component {...pageProps} />
+      </>
+    )
+  }
 
   return (
     <>

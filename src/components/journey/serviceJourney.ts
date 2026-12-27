@@ -71,6 +71,7 @@ export default class ServiceJourney {
   constructor(
     appRef: React.RefObject<HTMLDivElement>,
     canvasRef: React.RefObject<HTMLDivElement>,
+    introDelay: number = LOADING_TIME,
   ) {
     this.appRef = appRef
     this.canvasRef = canvasRef
@@ -94,7 +95,7 @@ export default class ServiceJourney {
     this.trackControll()
     this.setResizeEvent()
     this.animate()
-    this.firstAnimate()
+    this.firstAnimate(introDelay)
   }
 
   private createLight(): void {
@@ -198,7 +199,7 @@ export default class ServiceJourney {
     }
   }
 
-  private firstAnimate(): void {
+  private firstAnimate(introDelay: number): void {
     this.isMoveEarth = false
     setTimeout(() => {
       this.showCountryInfo(
@@ -206,7 +207,7 @@ export default class ServiceJourney {
         window.innerHeight / 2,
         window.innerWidth / 2,
       )
-    }, LOADING_TIME + 500)
+    }, introDelay + 500)
 
     setTimeout(() => {
       const countryInfo = getCountryInfoByName('japan')
@@ -214,11 +215,11 @@ export default class ServiceJourney {
       this.closeFlag(countryInfo)
       this.closeName(countryInfo)
       this.closeDesc(countryInfo)
-    }, LOADING_TIME + 2500)
+    }, introDelay + 2500)
 
     setTimeout(() => {
       this.isMoveEarth = true
-    }, LOADING_TIME + 3000)
+    }, introDelay + 3000)
   }
 
   /**

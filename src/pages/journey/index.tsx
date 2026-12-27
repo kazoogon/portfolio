@@ -41,7 +41,7 @@ export const Index: NextPage = () => {
   )
 }
 
-const Worldmap = styled.div`
+export const Worldmap = styled.div`
   position: relative;
   width: 100vw;
   height: 100vh;
@@ -152,7 +152,7 @@ const Worldmap = styled.div`
     z-index: 100;
   }
 `
-const Canvas = styled.div<{
+export const Canvas = styled.div<{
   openNewsModal: number | null
 }>`
   position: absolute;
