@@ -1,3 +1,5 @@
+**I made it without AI** 😅
+
 <h1 align="center">
     🌍 Portfolio
 </h1>
